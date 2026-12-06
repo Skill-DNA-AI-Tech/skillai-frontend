@@ -22,6 +22,7 @@ const adminNavItems: AdminNavItem[] = [
   { to: '/admin/questions', label: 'Question Bank & AI', icon: FilePlus2 },
   { to: '/admin/career-changes', label: 'Career Change Requests', icon: GitPullRequest },
   { to: '/admin/topic-notes', label: 'Topic Notes & Curriculum', icon: BookOpen },
+  { to: '/admin/academy', label: 'Skill DNA Academy', icon: GraduationCap },
   { to: '/admin/helpdesk', label: 'Helpdesk & Support', icon: ShieldAlert },
   { to: '/admin/footer', label: 'Footer Settings', icon: Edit3 },
   { to: '/admin/certificates', label: 'Certificates & Signature', icon: Award },

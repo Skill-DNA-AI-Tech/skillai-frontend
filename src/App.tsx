@@ -16,6 +16,8 @@ const DynamicInterviewPage = lazy(() => import('./pages/DynamicInterviewPage'));
 const Home = lazy(() => import('./pages/Home'));
 const Jobs = lazy(() => import('./pages/Jobs'));
 const LearningHub = lazy(() => import('./pages/LearningHub'));
+const Academy = lazy(() => import('./pages/Academy'));
+const AcademyManagement = lazy(() => import('./pages/AcademyManagement'));
 const QuestionBankDashboard = lazy(() => import('./pages/QuestionBankDashboard'));
 const ReportCard = lazy(() => import('./pages/ReportCard'));
 const StudentDashboard = lazy(() => import('./pages/StudentDashboard'));
@@ -134,6 +136,13 @@ const AnimatedRoutes = () => {
           <Route path="/career-twin" element={<ProtectedRoute allowedRoles={['STUDENT']}><PageAccessWrapper pageId="career-twin"><CareerTwin /></PageAccessWrapper></ProtectedRoute>} />
           <Route path="/career-gap" element={<ProtectedRoute allowedRoles={['STUDENT']}><CareerGapAnalysis /></ProtectedRoute>} />
           <Route path="/learning" element={<ProtectedRoute allowedRoles={['STUDENT']}><PageAccessWrapper pageId="learning"><LearningHub /></PageAccessWrapper></ProtectedRoute>} />
+          <Route path="/learning/academy" element={<ProtectedRoute allowedRoles={['STUDENT']}><Academy /></ProtectedRoute>} />
+          <Route path="/learning/academy/courses/:courseId" element={<ProtectedRoute allowedRoles={['STUDENT']}><Academy /></ProtectedRoute>} />
+          <Route path="/learning/academy/courses/:courseId/roadmap" element={<ProtectedRoute allowedRoles={['STUDENT']}><Academy /></ProtectedRoute>} />
+          <Route path="/learning/academy/lessons/:lessonId" element={<ProtectedRoute allowedRoles={['STUDENT']}><Academy /></ProtectedRoute>} />
+          <Route path="/learning/academy/assignments" element={<ProtectedRoute allowedRoles={['STUDENT']}><Academy /></ProtectedRoute>} />
+          <Route path="/learning/academy/submissions" element={<ProtectedRoute allowedRoles={['STUDENT']}><Academy /></ProtectedRoute>} />
+          <Route path="/learning/academy/progress" element={<ProtectedRoute allowedRoles={['STUDENT']}><Academy /></ProtectedRoute>} />
           <Route path="/interview" element={<ProtectedRoute allowedRoles={['STUDENT']}><PageAccessWrapper pageId="interview"><DynamicInterviewPage /></PageAccessWrapper></ProtectedRoute>} />
           <Route path="/interview/dynamic" element={<ProtectedRoute allowedRoles={['STUDENT']}><PageAccessWrapper pageId="interview"><DynamicInterviewPage /></PageAccessWrapper></ProtectedRoute>} />
           <Route path="/report/:id" element={<ReportCard />} />
@@ -166,6 +175,7 @@ const AnimatedRoutes = () => {
           <Route path="career-changes" element={<CareerChangeManagement />} />
           <Route path="topic-notes" element={<TopicNotesManagement />} />
           <Route path="learning-hub" element={<LearningHubAdmin />} />
+          <Route path="academy" element={<AcademyManagement />} />
           <Route path="helpdesk" element={<AdminHelpdeskPanel defaultTab="tickets" />} />
           <Route path="footer" element={<MainAdminDashboard defaultTab="footer" />} />
           <Route path="certificates" element={<MainAdminDashboard defaultTab="certificates" />} />
