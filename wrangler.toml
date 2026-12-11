@@ -9,4 +9,4 @@ not_found_handling = "single-page-application"
 html_handling = "auto-trailing-slash"
 
 [vars]
-BACKEND_ORIGIN = "https://skillai-backend.onrender.com"
+BACKEND_ORIGIN = "https://skilldnaai-backend.onrender.com"
