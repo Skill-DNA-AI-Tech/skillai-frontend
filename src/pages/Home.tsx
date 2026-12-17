@@ -18,6 +18,7 @@ const features = [
 
 const Home = () => (
   <main className="bg-slate-950 text-slate-100">
+    <div className="border-b border-blue-400/20 bg-blue-500/10 px-4 py-2 text-center text-xs font-semibold tracking-wide text-blue-200">SkillDNA Tech AI · Your growth workspace is ready</div>
     <section id="about" className="overflow-hidden bg-slate-900">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-24">
         <div>
