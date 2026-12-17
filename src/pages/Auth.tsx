@@ -149,6 +149,25 @@ const Auth = () => {
                 setLoading(false);
                 return;
               }
+              if (adminRes.access_token || adminRes.token) {
+                const token = adminRes.access_token || adminRes.token;
+                const adminData = adminRes.admin || adminRes.user || {};
+                const adminRole = normalizeRole(adminData.role || 'ADMIN', adminData.email || email);
+                login(
+                  {
+                    _id: adminData.id || adminData._id || 'admin-id',
+                    name: adminData.name || adminData.email?.split('@')[0] || 'Administrator',
+                    email: adminData.email || email.trim(),
+                    role: adminRole,
+                    status: 'ACTIVE',
+                    avatarUrl: adminData.avatarUrl,
+                  },
+                  token,
+                  adminRes.refreshToken || adminRes.refresh_token
+                );
+                navigateToRole(adminRole);
+                return;
+              }
             } catch (adminErr: any) {
               throw new Error(adminErr?.message || errMsg);
             }
