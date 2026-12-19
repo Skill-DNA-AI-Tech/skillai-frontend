@@ -326,6 +326,7 @@ function ContentEditor({ token, courses, onClose, onSaved }: { token?: string; c
   const [title, setTitle] = useState('');
   const [noteText, setNoteText] = useState('');
   const [contentId, setContentId] = useState('');
+  const [draftNoteText, setDraftNoteText] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -339,7 +340,8 @@ function ContentEditor({ token, courses, onClose, onSaved }: { token?: string; c
     try {
       const created = await apiRequest<any>('/academy/admin/content', { method: 'POST', token, body: JSON.stringify({ course_id: courseId, module_title: moduleTitle.trim(), topic_title: topicTitle.trim(), title: title.trim(), notes: noteText.trim() ? { explanation: noteText.trim(), summary: noteText.trim() } : {}, examples: [], questions: [], status: 'DRAFT' }) });
       setContentId(created._id);
-      setMessage('Draft created. Add the note content below and save it, or use AI generation as an optional assistant.');
+      setDraftNoteText(noteText.trim());
+      setMessage(noteText.trim() ? 'Draft created and manual notes saved. You can continue editing or use AI generation as an optional assistant.' : 'Draft created. Add the note content below and save it, or use AI generation as an optional assistant.');
     } catch (caught: any) { setError(caught.message || 'Content draft could not be created.'); } finally { setBusy(false); }
   };
 
@@ -348,7 +350,12 @@ function ContentEditor({ token, courses, onClose, onSaved }: { token?: string; c
     if (noteText.trim().length < 20) { setError('Add at least 20 characters of note content before saving.'); return; }
     setError(''); setMessage(''); setBusy(true);
     try {
+      if (draftNoteText && draftNoteText === noteText.trim()) {
+        setMessage('Notes are already saved with this draft. You can continue editing or generate additional examples with AI.');
+        return;
+      }
       await apiRequest(`/academy/admin/content/${contentId}`, { method: 'PUT', token, body: JSON.stringify({ notes: { explanation: noteText.trim(), summary: noteText.trim() }, status: 'DRAFT' }) });
+      setDraftNoteText(noteText.trim());
       setMessage('Notes saved as a draft. You can continue editing or generate additional examples with AI.');
     } catch (caught: any) { setError(caught.message || 'Notes could not be saved.'); } finally { setBusy(false); }
   };
